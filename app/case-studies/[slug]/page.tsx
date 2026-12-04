@@ -26,6 +26,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `${study.title} | Case Study`,
     description: study.summary,
+    alternates: { canonical: `/case-studies/${study.slug}` },
+    authors: [{ name: "Asim Adnan Eijaz", url: "/#about" }],
   }
 }
 
@@ -55,6 +57,10 @@ export default async function CaseStudyPage({ params }: PageProps) {
           <h1 className="mt-5 max-w-[880px] text-[clamp(3rem,7vw,6.2rem)] font-medium leading-[0.95] tracking-normal">
             {study.title}<span className="text-[#9bb627]">.</span>
           </h1>
+          <p className="mt-5 text-sm font-medium text-black/65 dark:text-white/65">
+            By <Link href="/#about" rel="author" className="font-semibold underline underline-offset-4">Asim Adnan Eijaz</Link>
+            <span> · Sydney, Australia</span>
+          </p>
           <p className="mt-7 max-w-[780px] text-xl leading-9 text-black/66 dark:text-white/64">{study.hero}</p>
         </div>
 
