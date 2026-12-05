@@ -5,7 +5,8 @@ import { caseStudies } from "@/lib/case-studies"
 
 export const metadata = {
   title: "Case Studies | Asim Adnan",
-  description: "Selected AI systems and operational workflow case studies by Asim Adnan.",
+  description: "Selected AI systems and operational workflow case studies by Asim Adnan Eijaz.",
+  alternates: { canonical: "/case-studies" },
 }
 
 export default function CaseStudiesPage() {
