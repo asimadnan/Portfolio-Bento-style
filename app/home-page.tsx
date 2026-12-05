@@ -31,7 +31,17 @@ type MediumPost = {
   source: string
 }
 
-const implementationCards = caseStudies
+const featuredStudy = "enterprise-knowledge-assistant"
+const implementationCards = [
+  ...caseStudies.filter((study) => study.slug === featuredStudy),
+  ...caseStudies.filter((study) => study.slug !== featuredStudy),
+]
+
+const evaluationChecks = [
+  { title: "Correctness", body: "Did the agent use the right metric, date range and filters?" },
+  { title: "Evidence", body: "Does the underlying source support what the answer says?" },
+  { title: "Access", body: "Did the agent stay within the data this user is authorised to see?" },
+]
 
 const realityItems = [
   ["Automating the wrong workflows", UsersRound],
@@ -158,7 +168,7 @@ export default function HomePage() {
             ASIM ADNAN <span className="mt-0.5 text-[#9bb627]">•</span>
           </div>
           <div className="mt-2 text-[10px] font-medium uppercase tracking-[0.22em] text-black/50 dark:text-white/45">
-            AI Systems & Workflow Engineer
+            Senior Applied AI Engineer
           </div>
         </a>
 
@@ -190,15 +200,15 @@ export default function HomePage() {
       <section className="mx-auto grid max-w-[1440px] gap-8 px-6 pb-8 pt-6 md:grid-cols-[0.9fr_1.1fr] md:px-12 md:pt-8 lg:px-16 lg:pb-9 lg:pt-8">
         <div className="flex flex-col justify-center">
           <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#8ea71d]">
-            AI Readiness • Workflow Transformation • Production Systems
+            Sydney, Australia • Production AI • Enterprise Systems
           </p>
           <h1 className="mt-4 max-w-[600px] text-[clamp(2.6rem,4.25vw,4.05rem)] font-medium leading-[0.98] tracking-normal">
-            Identify the right AI opportunities.
+            I build production AI agents
             <br />
-            Build what matters<span className="text-[#9bb627]">.</span>
+            and data systems<span className="text-[#9bb627]">.</span>
           </h1>
           <p className="mt-5 max-w-[560px] text-base leading-7 text-black/70 dark:text-white/68">
-            I&apos;m Asim Adnan Eijaz, a senior applied AI engineer based in Sydney, Australia. I build AI agents and data systems for property and enterprise teams, including tools that turn CAD drawings into structured lot records and assistants that answer questions using data people are authorised to see.
+            I&apos;m Asim Adnan Eijaz, a senior applied AI engineer in Sydney. I build systems for property and enterprise teams, from assistants that answer operational questions using authorised data to tools that bring source evidence into acquisition decisions.
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm font-medium text-black/70 dark:text-white/70">
             <span className="inline-flex items-center gap-2"><BriefcaseBusiness size={18} /> Senior Applied AI Engineer at</span>
@@ -266,7 +276,7 @@ export default function HomePage() {
       </section>
 
       <section id="work" className="mx-auto max-w-[1440px] px-6 py-10 md:px-12 lg:px-16">
-        <SectionHeader kicker="Selected Implementations" title="AI systems that solve real operational problems." action="View all case studies" href="/case-studies" />
+        <SectionHeader kicker="Selected Work" title="Production AI systems I’ve helped build." action="View all case studies" href="/case-studies" />
         <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
           {implementationCards.map((card) => (
             <a key={card.slug} href={`/case-studies/${card.slug}`} className="group overflow-hidden rounded-lg border border-black/12 bg-white/65 shadow-sm transition hover:-translate-y-1 hover:shadow-xl dark:border-white/12 dark:bg-white/6">
@@ -280,6 +290,21 @@ export default function HomePage() {
                 <p className="mt-5 text-[10px] font-bold uppercase tracking-[0.2em] text-black/45 dark:text-white/42">{card.eyebrow}</p>
               </div>
             </a>
+          ))}
+        </div>
+      </section>
+
+      <section id="agent-evaluation" className="mx-auto max-w-[1440px] px-6 py-10 md:px-12 lg:px-16">
+        <SectionHeader kicker="Engineering Practice" title="How I evaluate AI agents." />
+        <p className="mt-4 max-w-[620px] text-base leading-7 text-black/70 dark:text-white/68">
+          A fluent answer isn&apos;t a passing test. For agents that answer operational questions, I look for three things.
+        </p>
+        <div className="mt-6 grid gap-6 sm:grid-cols-3">
+          {evaluationChecks.map((check) => (
+            <div key={check.title} className="rounded-lg border border-black/12 bg-white/65 p-5 shadow-sm dark:border-white/12 dark:bg-white/6">
+              <h3 className="text-base font-bold leading-5">{check.title}</h3>
+              <p className="mt-3 text-sm leading-6 text-black/66 dark:text-white/63">{check.body}</p>
+            </div>
           ))}
         </div>
       </section>
@@ -320,8 +345,12 @@ export default function HomePage() {
               <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#9bb627]">About Asim</p>
               <h2 className="relative mt-3 max-w-[560px] text-3xl font-medium leading-tight md:text-4xl">Software engineer. Data scientist. AI systems builder.</h2>
               <p className="relative mt-5 max-w-[560px] text-sm leading-6 text-white/72">
-                Asim brings a software engineering foundation together with advanced study in data science and AI research. With a Master of Data Science and a Master of Research focused on artificial intelligence, the work sits at the intersection of production engineering, applied machine learning, and practical business problem solving.
+                I work across discovery, design and delivery. My background spans software engineering, data science and applied AI research. I&apos;m based in Sydney, Australia.
               </p>
+              <div className="relative mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-[#bdd64d]">
+                <a className="underline underline-offset-4" href="https://digitalhealthcrc.com/talent-hub/asim-adnan-eijaz/">Digital Health CRC profile</a>
+                <a className="underline underline-offset-4" href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0278988">Published research</a>
+              </div>
             </div>
             <div className="relative p-8">
               <div className="relative max-w-[620px]">
