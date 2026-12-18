@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import { Series } from "./deep-dives/series"
+import "./deep-dives/diagrams.css"
 import HomePage from "./home-page"
 
 export const metadata: Metadata = {
@@ -8,5 +10,5 @@ export const metadata: Metadata = {
 }
 
 export default function Page() {
-  return <HomePage />
+  return <HomePage><Series /></HomePage>
 }

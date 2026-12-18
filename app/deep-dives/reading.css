@@ -1,0 +1,189 @@
+.reading {
+  max-width: 760px;
+  width: calc(100% - 44px);
+  margin: 40px auto 0;
+  padding-bottom: 90px;
+  overflow-wrap: anywhere;
+}
+.reading header {
+  padding-bottom: 32px;
+  border-bottom: 1px solid currentColor;
+}
+.reading nav {
+  display: none;
+}
+.reading article {
+  font-size: clamp(17px, 1.3vw, 18px);
+  line-height: 1.76;
+  margin: 36px 0 60px;
+}
+.reading article :is(p, ul, ol, blockquote, pre, hr, table) {
+  margin: 1.35em 0;
+}
+.reading article :is(h2, h3, h4) {
+  font-weight: 550;
+  line-height: 1.25;
+  margin: 2em 0 0.75em;
+  scroll-margin-top: 35px;
+}
+.reading h2 {
+  font-size: 1.75em;
+}
+.reading h3 {
+  font-size: 1.3em;
+}
+.reading ul,
+.reading ol {
+  padding-left: 1.4em;
+  list-style: disc;
+}
+.reading ol {
+  list-style: decimal;
+}
+.reading li {
+  margin: 0.5em 0;
+}
+.reading article a {
+  text-decoration: underline;
+  text-decoration-color: #9bb627;
+  text-underline-offset: 4px;
+}
+.reading blockquote {
+  padding: 1px 22px;
+  border-left: 3px solid #9bb627;
+  background: #9bb62710;
+}
+.reading code {
+  font-size: 0.86em;
+}
+.reading :not(pre) > code {
+  background: #89907824;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+.reading pre {
+  background: #101819;
+  color: #edf4ee;
+  padding: 38px 20px 20px;
+  overflow: auto;
+  line-height: 1.55;
+  border-radius: 9px;
+}
+.reading .snippet {
+  position: relative;
+}
+.snippet button {
+  position: absolute;
+  right: 10px;
+  top: 6px;
+  font-size: 13px;
+  color: #c7df57;
+}
+.reading table {
+  display: block;
+  overflow: auto;
+  font-size: 0.9em;
+}
+.reading :is(td, th) {
+  border: 1px solid #8885;
+  padding: 9px;
+  text-align: left;
+  min-width: 115px;
+}
+.reading figure {
+  margin: 40px 0;
+}
+.reading button {
+  cursor: pointer;
+}
+.reading figure button {
+  width: 100%;
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #8885;
+  cursor: zoom-in;
+}
+.reading figure span {
+  font-weight: 600;
+  display: block;
+  text-align: right;
+  padding: 5px 12px;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  border-top-left-radius: 6px;
+}
+.reading figcaption {
+  font-size: 14px;
+  line-height: 1.55;
+  margin-top: 10px;
+}
+.reading small {
+  display: block;
+  font-size: 12px;
+  opacity: 0.72;
+  margin-top: 6px;
+}
+.reading dialog {
+  margin: auto;
+  width: 96vw;
+  max-width: 96vw;
+  max-height: 95dvh;
+  background: #eef1ef;
+  padding: 0 10px 10px;
+  border-radius: 12px;
+}
+.dark .reading dialog {
+  background: #0c1319;
+}
+.reading dialog::backdrop {
+  background: #030608dc;
+}
+.reading dialog div {
+  cursor: zoom-in;
+}
+body:has(.reading dialog[open]) {
+  overflow: hidden;
+}
+@media (min-width: 1200px) {
+  .reading {
+    position: relative;
+    left: 6vw;
+  }
+  .reading nav {
+    display: grid;
+    gap: 14px;
+    position: sticky;
+    top: 40px;
+    float: left;
+    margin-left: -272px;
+    width: 220px;
+    max-height: 85vh;
+    overflow: auto;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .reading nav a {
+    opacity: 0.66;
+  }
+  .reading nav :is(a:hover, [aria-current]) {
+    opacity: 1;
+    border-left: 3px solid #9bb627;
+    padding-left: 8px;
+  }
+  .reading figure {
+    margin-right: -6vw;
+    margin-left: -24px;
+  }
+}
+.reading .diagram-svg img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: white;
+}
+.reading figure:has(img) + p {
+  margin-top: -1.6rem;
+  font-size: 14px;
+}

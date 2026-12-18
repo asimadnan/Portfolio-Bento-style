@@ -1,0 +1,174 @@
+.dark .diagram-svg .dg-bg {
+  fill: #0c1319;
+}
+.dark .diagram-svg .dg-card {
+  fill: #111a22;
+}
+.dark .diagram-svg .dg-soft {
+  fill: #16222c;
+}
+.dark .diagram-svg .dg-soft2 {
+  fill: #1b2a35;
+}
+.dark .diagram-svg .dg-border {
+  stroke: #2a3b48;
+}
+.dark .diagram-svg .dg-border2 {
+  stroke: #344754;
+}
+.dark .diagram-svg .dg-line {
+  stroke: #1f2e39;
+}
+.dark .diagram-svg .dg-edge {
+  stroke: #8a9ba7;
+}
+.dark .diagram-svg .dg-arrow-edge {
+  fill: #8a9ba7;
+}
+.dark .diagram-svg .dg-ink {
+  fill: #e8eef2;
+}
+.dark .diagram-svg .dg-muted {
+  fill: #a9b8c2;
+}
+.dark .diagram-svg .dg-faint {
+  fill: #8c9ca8;
+}
+.dark .diagram-svg .dg-accent {
+  fill: #e0a36b;
+}
+.dark .diagram-svg .dg-white-text {
+  fill: #ffffff;
+}
+.dark .diagram-svg .dg-on-ink {
+  fill: #c9d8e2;
+}
+.dark .diagram-svg .dg-inkcard {
+  fill: #0a1117;
+}
+.dark .diagram-svg .dg-code {
+  fill: #0a1117;
+}
+.dark .diagram-svg .dg-code2 {
+  fill: #14222d;
+}
+.dark .diagram-svg .dg-green-tint {
+  fill: #12261c;
+}
+.dark .diagram-svg .dg-green-tint2 {
+  fill: #193427;
+}
+.dark .diagram-svg .dg-green-border {
+  stroke: #4f9a79;
+}
+.dark .diagram-svg .dg-green-solid {
+  fill: #2f7a5a;
+}
+.dark .diagram-svg .dg-green-text {
+  fill: #c4e8d4;
+}
+.dark .diagram-svg .dg-green-sub {
+  fill: #9cc4ad;
+}
+.dark .diagram-svg .dg-arrow-green {
+  fill: #5aa883;
+}
+.dark .diagram-svg .dg-amber-tint {
+  fill: #2a1f12;
+}
+.dark .diagram-svg .dg-amber-tint2 {
+  fill: #33261a;
+}
+.dark .diagram-svg .dg-amber-border {
+  stroke: #c08a52;
+}
+.dark .diagram-svg .dg-amber-solid {
+  fill: #b66a2c;
+}
+.dark .diagram-svg .dg-amber-text {
+  fill: #f0c897;
+}
+.dark .diagram-svg .dg-arrow-amber {
+  fill: #c08a52;
+}
+.dark .diagram-svg .dg-red-tint {
+  fill: #2a1514;
+}
+.dark .diagram-svg .dg-red-border {
+  stroke: #c06258;
+}
+.dark .diagram-svg .dg-red-solid {
+  fill: #b4433b;
+}
+.dark .diagram-svg .dg-red-text {
+  fill: #f0b3ae;
+}
+.dark .diagram-svg .dg-arrow-red {
+  fill: #c06258;
+}
+.dark .diagram-svg .dg-blue-tint {
+  fill: #12202e;
+}
+.dark .diagram-svg .dg-blue-tint2 {
+  fill: #1a2c3e;
+}
+.dark .diagram-svg .dg-blue-border {
+  stroke: #5d8fc4;
+}
+.dark .diagram-svg .dg-blue-solid {
+  fill: #3b6ea5;
+}
+.dark .diagram-svg .dg-blue-text {
+  fill: #b9d4ef;
+}
+.dark .diagram-svg .dg-arrow-blue {
+  fill: #5d8fc4;
+}
+.dark .diagram-svg .dg-purple-tint {
+  fill: #1b1730;
+}
+.dark .diagram-svg .dg-purple-tint2 {
+  fill: #241f3d;
+}
+.dark .diagram-svg .dg-purple-border {
+  stroke: #8d7fc4;
+}
+.dark .diagram-svg .dg-purple-solid {
+  fill: #6b58a8;
+}
+.dark .diagram-svg .dg-purple-text {
+  fill: #d5c9f4;
+}
+.dark .diagram-svg .dg-purple-sub {
+  fill: #b3a5d9;
+}
+.dark .diagram-svg .dg-arrow-purple {
+  fill: #8d7fc4;
+}
+.dark .diagram-svg .dg-teal-tint {
+  fill: #0f2726;
+}
+.dark .diagram-svg .dg-teal-border {
+  stroke: #4aa19f;
+}
+.dark .diagram-svg .dg-teal-solid {
+  fill: #237a78;
+}
+.dark .diagram-svg .dg-teal-text {
+  fill: #a8dddb;
+}
+.diagram-svg svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+}
+#writing .diagram-svg {
+  aspect-ratio: 1.45;
+  min-height: 0;
+  overflow: hidden;
+}
+#writing .diagram-svg svg {
+  height: 100%;
+  width: 100%;
+}

@@ -1,5 +1,6 @@
 "use client"
 
+import { PortfolioHeader, usePortfolioTheme } from "@/components/portfolio-header"
 import Image from "next/image"
 import { useEffect, useState } from "react"
 import {
@@ -11,10 +12,8 @@ import {
   Cuboid,
   GitBranch,
   Handshake,
-  Moon,
   ShieldCheck,
   Sparkles,
-  Sun,
   Target,
   UsersRound,
   Workflow,
@@ -92,49 +91,10 @@ const heroCallouts = [
   },
 ]
 
-function getStoredThemePreference() {
-  const preference = window.localStorage.getItem("themePreference")
-  return preference === "light" || preference === "dark" ? preference : null
-}
-
-function applyTheme(theme: Theme) {
-  document.documentElement.classList.toggle("dark", theme === "dark")
-}
-
-export default function HomePage() {
-  const [theme, setTheme] = useState<Theme>("light")
+export default function HomePage({ children }: { children: React.ReactNode }) {
+  const { theme, handleThemeToggle } = usePortfolioTheme()
   const [mediumPosts, setMediumPosts] = useState<MediumPost[]>([])
   const [mediumStatus, setMediumStatus] = useState<"loading" | "ready" | "error">("loading")
-
-  useEffect(() => {
-    window.localStorage.removeItem("theme")
-
-    const media = window.matchMedia("(prefers-color-scheme: dark)")
-    const initial = getStoredThemePreference() ?? (media.matches ? "dark" : "light")
-
-    applyTheme(initial)
-    setTheme(initial)
-
-    function handleSystemThemeChange(event: MediaQueryListEvent) {
-      if (getStoredThemePreference()) return
-      const nextTheme = event.matches ? "dark" : "light"
-      applyTheme(nextTheme)
-      setTheme(nextTheme)
-    }
-
-    media.addEventListener("change", handleSystemThemeChange)
-
-    return () => {
-      media.removeEventListener("change", handleSystemThemeChange)
-    }
-  }, [])
-
-  function handleThemeToggle() {
-    const nextTheme = theme === "dark" ? "light" : "dark"
-    window.localStorage.setItem("themePreference", nextTheme)
-    applyTheme(nextTheme)
-    setTheme(nextTheme)
-  }
 
   useEffect(() => {
     let active = true
@@ -162,40 +122,7 @@ export default function HomePage() {
 
   return (
     <main className="min-h-screen bg-[#f8f7f2] text-[#080b0c] transition-colors duration-300 dark:bg-[#070908] dark:text-[#f7f5eb]">
-      <header className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-6 py-4 md:px-12 lg:px-16">
-        <a href="#" className="leading-none" aria-label="Asim Adnan home">
-          <div className="flex items-start gap-1 text-xl font-semibold tracking-[0.08em]">
-            ASIM ADNAN <span className="mt-0.5 text-[#9bb627]">•</span>
-          </div>
-          <div className="mt-2 text-[10px] font-medium uppercase tracking-[0.22em] text-black/50 dark:text-white/45">
-            Senior Applied AI Engineer
-          </div>
-        </a>
-
-        <nav className="hidden items-center gap-14 text-sm font-semibold md:flex">
-          <a href="#work" className="hover:text-[#80951e]">Work</a>
-          <a href="#readiness" className="hover:text-[#80951e]">AI Readiness</a>
-          <a href="#insights" className="hover:text-[#80951e]">Insights</a>
-          <a href="#about" className="hover:text-[#80951e]">About</a>
-        </nav>
-
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-            onClick={handleThemeToggle}
-            className="grid size-10 place-items-center rounded-full border border-black/10 bg-white/70 text-black shadow-sm transition hover:border-[#9bb627] dark:border-white/15 dark:bg-white/8 dark:text-white"
-          >
-            {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
-          </button>
-          <a
-            href="mailto:hello@asimadnan.com"
-            className="hidden items-center gap-3 rounded bg-[#080b0c] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#9bb627] hover:text-black dark:bg-white dark:text-black dark:hover:bg-[#c7df57] sm:flex"
-          >
-            Let&apos;s Talk <ArrowRight size={15} />
-          </a>
-        </div>
-      </header>
+      <PortfolioHeader theme={theme} handleThemeToggle={handleThemeToggle} />
 
       <section className="mx-auto grid max-w-[1440px] gap-8 px-6 pb-8 pt-6 md:grid-cols-[0.9fr_1.1fr] md:px-12 md:pt-8 lg:px-16 lg:pb-9 lg:pt-8">
         <div className="flex flex-col justify-center">
@@ -309,8 +236,9 @@ export default function HomePage() {
         </div>
       </section>
 
+      {children}
       <section id="insights" className="mx-auto max-w-[1440px] px-6 py-10 md:px-12 lg:px-16">
-        <SectionHeader kicker="Writing" title="Notes from the field." action="View all articles" href="https://medium.com/@asimadnan" />
+        <SectionHeader kicker="Writing" title="Notes from the field." action="View all on Medium" href="https://medium.com/@asimadnan" />
         <div className="mt-5 grid gap-5 md:grid-cols-5">
           {mediumStatus === "loading" ? (
             Array.from({ length: 5 }).map((_, index) => (
