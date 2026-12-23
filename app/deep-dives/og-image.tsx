@@ -11,18 +11,18 @@ export function articleImage(article: Article) {
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        background: "#080b0c",
-        color: "#f8f7f2",
+        background:
+          "#ffe14a",
+        color: "#1d1d1b",
         width: "100%",
         height: "100%",
         padding: 80,
       }}
     >
-      <div style={{ fontSize: 28, letterSpacing: 4, color: "#bfd852" }}>
-        {(article.partTitle
-          ? `PART ${article.part} · ${article.partTitle}`
-          : article.topics[0]
-        ).toUpperCase()}
+      <div style={{ fontSize: 28, color: "#1d1d1b" }}>
+        {article.partTitle
+          ? `Part ${article.part}: ${article.partTitle}`
+          : article.topics[0]}
       </div>
       <div style={{ fontSize: 60, lineHeight: 1.15 }}>{article.title}</div>
       <div style={{ fontSize: 28 }}>

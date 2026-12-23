@@ -6,6 +6,7 @@ published: "2026-12-18"
 updated: "2026-12-23"
 topics: ["Document versioning", "Information extraction", "AI agents", "Data modelling"]
 takeaways: ["Work out which documents are current before any agent tests a rule. Doing both at once mixes superseded facts with live ones.", "Track drawings per sheet, because a partial amendment can leave Issue A current for one sheet and Issue C current for another.", "Record who stated each fact, whether it is existing or proposed, when it arrived and where it sits on the page.", "Surface contradictions between active documents as data. Don’t let the model quietly choose which one is right."]
+medium: "91b1b5771812"
 series: "How I’d Build an AI Development Approval Agent for NSW"
 part: 2
 partTitle: "The Application Registrar"

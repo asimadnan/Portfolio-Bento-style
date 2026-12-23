@@ -9,6 +9,8 @@ export type Article = {
   updated: string
   topics: string[]
   takeaways: string[]
+  /** Medium post id, used to leave the copy out of the Medium list. */
+  medium?: string
   series?: string
   part?: number
   partTitle?: string

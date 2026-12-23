@@ -1,5 +1,96 @@
 [
   {
+    "slug": "ai-social-media-agent",
+    "title": "AI Social Media Agent",
+    "eyebrow": "Marketing",
+    "summary": "An AI social media agent that researches ideas, writes scripts, makes AI avatar videos, posts them on a schedule and tracks the results, with a person approving each stage.",
+    "hero": "From a content idea to a scheduled avatar video, with a person approving every stage",
+    "image": "",
+    "client": "Confidential",
+    "industry": "Marketing",
+    "year": "2026",
+    "status": "AI agent with human approval",
+    "duration": "Content workflow",
+    "sections": [
+      {
+        "title": "Overview",
+        "paragraphs": [
+          "I built an AI agent that runs a business’s social media video, from finding the idea to tracking how the post performed.",
+          "The client makes three decisions: which idea to use, whether the script is right, and whether the finished video can go out. The agent does the work in between.",
+          "The person on screen is an AI avatar of the client: a lifelike version that delivers the approved script with natural movement and sound. The client doesn’t have to film each video."
+        ]
+      },
+      {
+        "title": "The problem",
+        "paragraphs": [
+          "Regular video is a lot of small jobs. Someone has to find a topic, write a script, film it, edit it, add subtitles and a logo, post it to each platform and then check whether it worked.",
+          "For anyone running a business, all of that competes with the actual work. A tool that only writes captions, or only makes videos, still leaves the rest of the list."
+        ]
+      },
+      {
+        "title": "How the agent works",
+        "steps": [
+          {
+            "label": "Research",
+            "body": "The agent follows industry leaders across several social media platforms and collects the topics they are talking about."
+          },
+          {
+            "label": "Suggest",
+            "body": "It turns that research into ideas and sends them to the client, who picks one or suggests their own."
+          },
+          {
+            "label": "Write",
+            "body": "It writes the full video script and shares it. Nothing is rendered until the client approves the words."
+          },
+          {
+            "label": "Render",
+            "body": "It makes a video of the client’s AI avatar delivering the script, with motion and sound."
+          },
+          {
+            "label": "Finish",
+            "body": "Subtitles and the client’s logo are added, and the final version goes back for approval."
+          },
+          {
+            "label": "Publish",
+            "body": "Once approved, the video is posted to the client’s social accounts on a schedule."
+          },
+          {
+            "label": "Track",
+            "body": "Analytics from each platform are followed together, so the client can see how posts perform across all of them."
+          }
+        ]
+      },
+      {
+        "title": "Where a person stays in charge",
+        "paragraphs": [
+          "The avatar looks and sounds like a real person, because it represents one. That makes approval part of the design, not an extra."
+        ],
+        "bullets": [
+          "Choose the idea: the client decides what is worth talking about, and can ignore every suggestion.",
+          "Approve the script: changing a sentence is quicker than rendering a video again.",
+          "Approve the final video: the client sees exactly what the public will see, with subtitles and logo in place."
+        ],
+        "closing": "The agent does the work. The client decides what goes out under their name."
+      },
+      {
+        "title": "What changes",
+        "bullets": [
+          "No filming or editing for each video.",
+          "Ideas arrive with the research already done.",
+          "One workflow covers research, scripts, video, posting and analytics.",
+          "Posts go out on a schedule instead of when there is a spare hour."
+        ]
+      },
+      {
+        "title": "What this project demonstrates",
+        "paragraphs": [
+          "An agent is most useful when it takes on the whole job, not one step of it. Generating a video is only one part of this system. The value comes from joining the research, the writing, the approvals, the publishing and the tracking.",
+          "The same pattern suits other businesses where people buy from a person they trust, but that person has no time to be on camera every week."
+        ]
+      }
+    ]
+  },
+  {
     "slug": "executive-intelligence-system",
     "title": "Executive Intelligence System",
     "eyebrow": "Executive Operations",
@@ -92,12 +183,30 @@
       {
         "title": "How the system works",
         "steps": [
-          { "label": "Extract", "body": "Complaint records are pulled from the enterprise data warehouse." },
-          { "label": "Structure", "body": "The system groups, filters, and prepares complaint data by time period, asset, category, severity, service status, and comparison window." },
-          { "label": "Analyze", "body": "AI is used to interpret complaint content, detect patterns, explain category movement, and generate business-relevant commentary." },
-          { "label": "Contextualize", "body": "Business rules and contextual information are provided so that the AI can distinguish between routine movement and issues that deserve executive attention." },
-          { "label": "Govern", "body": "Access controls and distribution logic ensure the email is only sent to approved recipients with the right data access." },
-          { "label": "Deliver", "body": "The final briefing is sent automatically to the executive audience on a weekly schedule." }
+          {
+            "label": "Extract",
+            "body": "Complaint records are pulled from the enterprise data warehouse."
+          },
+          {
+            "label": "Structure",
+            "body": "The system groups, filters, and prepares complaint data by time period, asset, category, severity, service status, and comparison window."
+          },
+          {
+            "label": "Analyze",
+            "body": "AI is used to interpret complaint content, detect patterns, explain category movement, and generate business-relevant commentary."
+          },
+          {
+            "label": "Contextualize",
+            "body": "Business rules and contextual information are provided so that the AI can distinguish between routine movement and issues that deserve executive attention."
+          },
+          {
+            "label": "Govern",
+            "body": "Access controls and distribution logic ensure the email is only sent to approved recipients with the right data access."
+          },
+          {
+            "label": "Deliver",
+            "body": "The final briefing is sent automatically to the executive audience on a weekly schedule."
+          }
         ]
       },
       {
@@ -238,12 +347,30 @@
       {
         "title": "How the system works",
         "steps": [
-          { "label": "Define the opportunity", "body": "The user provides the site or opportunity context, including what the team is trying to assess." },
-          { "label": "Search and collect evidence", "body": "The system gathers relevant information from public and internal sources." },
-          { "label": "Evaluate source quality", "body": "Sources are assessed for trustworthiness, relevance, and usefulness." },
-          { "label": "Apply opportunity blueprints", "body": "The agent uses structured evaluation blueprints depending on the type of opportunity being assessed." },
-          { "label": "Filter noise", "body": "The system may identify hundreds of sources, but only a subset are relevant enough to support the final report." },
-          { "label": "Generate evidence-linked outputs", "body": "The platform produces a report with source-backed facts, key findings, risks, and decision-support insights." }
+          {
+            "label": "Define the opportunity",
+            "body": "The user provides the site or opportunity context, including what the team is trying to assess."
+          },
+          {
+            "label": "Search and collect evidence",
+            "body": "The system gathers relevant information from public and internal sources."
+          },
+          {
+            "label": "Evaluate source quality",
+            "body": "Sources are assessed for trustworthiness, relevance, and usefulness."
+          },
+          {
+            "label": "Apply opportunity blueprints",
+            "body": "The agent uses structured evaluation blueprints depending on the type of opportunity being assessed."
+          },
+          {
+            "label": "Filter noise",
+            "body": "The system may identify hundreds of sources, but only a subset are relevant enough to support the final report."
+          },
+          {
+            "label": "Generate evidence-linked outputs",
+            "body": "The platform produces a report with source-backed facts, key findings, risks, and decision-support insights."
+          }
         ]
       },
       {
@@ -373,12 +500,30 @@
       {
         "title": "How the system works",
         "steps": [
-          { "label": "Upload masterplan drawing", "body": "Users provide the source drawing." },
-          { "label": "Parse and interpret geometry", "body": "The system identifies lot structures, boundaries, and spatial relationships." },
-          { "label": "Extract lot-level data", "body": "Each lot is converted into a structured record with geometry, dimensions, area, and attributes." },
-          { "label": "Validate and normalize", "body": "The system handles inconsistencies across supplier drawings and applies checks to detect geometry or calculation issues." },
-          { "label": "Visualize", "body": "The extracted project mix is displayed on a map for review." },
-          { "label": "Publish downstream", "body": "Structured lot data becomes available for downstream development, pricing, sales, enquiry, and reporting workflows." }
+          {
+            "label": "Upload masterplan drawing",
+            "body": "Users provide the source drawing."
+          },
+          {
+            "label": "Parse and interpret geometry",
+            "body": "The system identifies lot structures, boundaries, and spatial relationships."
+          },
+          {
+            "label": "Extract lot-level data",
+            "body": "Each lot is converted into a structured record with geometry, dimensions, area, and attributes."
+          },
+          {
+            "label": "Validate and normalize",
+            "body": "The system handles inconsistencies across supplier drawings and applies checks to detect geometry or calculation issues."
+          },
+          {
+            "label": "Visualize",
+            "body": "The extracted project mix is displayed on a map for review."
+          },
+          {
+            "label": "Publish downstream",
+            "body": "Structured lot data becomes available for downstream development, pricing, sales, enquiry, and reporting workflows."
+          }
         ]
       },
       {
@@ -522,13 +667,34 @@
       {
         "title": "How the system works",
         "steps": [
-          { "label": "Receive natural language question", "body": "The user asks a business performance question conversationally." },
-          { "label": "Classify the query type", "body": "The system identifies which analytical pattern or blueprint the question belongs to." },
-          { "label": "Apply business logic", "body": "The assistant uses the relevant blueprint to determine the correct metrics, filters, dimensions, and comparison logic." },
-          { "label": "Respect access controls", "body": "User permissions are passed through so the agent can only query data the user is allowed to access." },
-          { "label": "Generate and run SQL", "body": "The assistant queries governed datasets using the approved logic." },
-          { "label": "Return answer", "body": "The system provides a conversational response with the relevant figures and explanation." },
-          { "label": "Evaluate and improve", "body": "A gold dataset is used to test the assistant’s accuracy across common question types." }
+          {
+            "label": "Receive natural language question",
+            "body": "The user asks a business performance question conversationally."
+          },
+          {
+            "label": "Classify the query type",
+            "body": "The system identifies which analytical pattern or blueprint the question belongs to."
+          },
+          {
+            "label": "Apply business logic",
+            "body": "The assistant uses the relevant blueprint to determine the correct metrics, filters, dimensions, and comparison logic."
+          },
+          {
+            "label": "Respect access controls",
+            "body": "User permissions are passed through so the agent can only query data the user is allowed to access."
+          },
+          {
+            "label": "Generate and run SQL",
+            "body": "The assistant queries governed datasets using the approved logic."
+          },
+          {
+            "label": "Return answer",
+            "body": "The system provides a conversational response with the relevant figures and explanation."
+          },
+          {
+            "label": "Evaluate and improve",
+            "body": "A gold dataset is used to test the assistant’s accuracy across common question types."
+          }
         ]
       },
       {
@@ -662,13 +828,34 @@
       {
         "title": "How the system works",
         "steps": [
-          { "label": "Collect survey responses", "body": "Customer feedback is gathered across multiple journey touchpoints." },
-          { "label": "Provide context", "body": "The system receives the comment along with relevant survey and journey-stage context." },
-          { "label": "Extract themes", "body": "The LLM identifies one or more themes inside the comment." },
-          { "label": "Classify", "body": "Each theme is assigned a main category, subcategory, and sentiment." },
-          { "label": "Structure", "body": "The outputs are converted into analytical tables." },
-          { "label": "Visualize", "body": "Teams can inspect which categories and sentiments trend across different journey stages and customer outcomes." },
-          { "label": "Act", "body": "The insights help identify strengths, friction points, and improvement opportunities." }
+          {
+            "label": "Collect survey responses",
+            "body": "Customer feedback is gathered across multiple journey touchpoints."
+          },
+          {
+            "label": "Provide context",
+            "body": "The system receives the comment along with relevant survey and journey-stage context."
+          },
+          {
+            "label": "Extract themes",
+            "body": "The LLM identifies one or more themes inside the comment."
+          },
+          {
+            "label": "Classify",
+            "body": "Each theme is assigned a main category, subcategory, and sentiment."
+          },
+          {
+            "label": "Structure",
+            "body": "The outputs are converted into analytical tables."
+          },
+          {
+            "label": "Visualize",
+            "body": "Teams can inspect which categories and sentiments trend across different journey stages and customer outcomes."
+          },
+          {
+            "label": "Act",
+            "body": "The insights help identify strengths, friction points, and improvement opportunities."
+          }
         ]
       },
       {

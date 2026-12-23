@@ -58,10 +58,10 @@ export default function Reader({
     >
       <div
         ref={bar}
-        className="fixed top-0 left-0 z-50 h-[3px] w-full origin-left bg-[#9bb627]"
+        className="fixed top-0 left-0 z-50 h-[3px] w-full origin-left bg-[#ff4b1f]"
       />
       <nav aria-label="On this page">
-        <b className="text-xs uppercase tracking-widest">On this page</b>
+        <b className="text-sm">On this page</b>
         {sections.map((s) => (
           <a
             key={s.id}

@@ -6,6 +6,7 @@ published: "2026-12-18"
 updated: "2026-12-23"
 topics: ["Multi-agent systems", "AI evaluation", "Human in the loop", "AI agents"]
 takeaways: ["Test one constraint at a time, then use a separate reviewer to find contradictions across the individual findings.", "Separate a proven breach from missing paperwork. Only some gaps should ever be able to support a refusal.", "A jump in benchmark accuracy can mean the prompt has memorised the evaluation set. Keep benchmark examples out of agent instructions.", "Start in shadow mode and score the whole reasoning chain as well as the final label. A human planner still signs the decision."]
+medium: "db99558b9688"
 series: "How I’d Build an AI Development Approval Agent for NSW"
 part: 3
 partTitle: "The Decision Engine"

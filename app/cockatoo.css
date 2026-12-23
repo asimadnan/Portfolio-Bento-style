@@ -1,0 +1,72 @@
+.cockatoo {
+  overflow: visible;
+  stroke: #1d1d1b;
+  stroke-width: 7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.ck-white {
+  fill: #fff;
+}
+.ck-shade {
+  fill: #dfe3e6;
+  stroke: none;
+}
+.ck-thin {
+  fill: none;
+  stroke-width: 4;
+}
+.ck-beak {
+  fill: #3a3a38;
+}
+.ck-glint {
+  fill: none;
+  stroke: #a5a5a0;
+  stroke-width: 5;
+}
+.ck-cheek {
+  fill: #ffe14a;
+  stroke: none;
+  opacity: 0.75;
+}
+.ck-ring {
+  fill: #d5e6f3;
+  stroke-width: 4;
+}
+.ck-eye {
+  fill: #1d1d1b;
+  stroke: none;
+  translate: var(--ex, 0) var(--ey, 0);
+}
+.ck-feet {
+  fill: none;
+  stroke: #3a3a38;
+  stroke-width: 11;
+}
+.ck-crest path {
+  fill: #ffe14a;
+  transform: rotate(calc(var(--shut) + (var(--open) - var(--shut)) * var(--crest, 1)))
+    scale(calc(var(--size) * (0.72 + 0.28 * var(--crest, 1))));
+  transition: transform 0.5s cubic-bezier(0.2, 2.1, 0.4, 1);
+  transition-delay: calc(var(--i) * 22ms);
+}
+.ck-lid {
+  opacity: 0;
+  fill: #fff;
+  stroke-width: 4;
+  transform-origin: 160px 196px;
+  animation: blink 5.5s infinite;
+}
+@keyframes blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  96%,
+  97.5% {
+    transform: scaleY(1.7);
+    opacity: 1;
+  }
+}

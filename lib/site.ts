@@ -8,11 +8,13 @@ export const author = {
   profiles: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/asimadnan/" },
     { label: "GitHub", href: "https://github.com/asimadnan" },
+    { label: "X", href: "https://x.com/asimadnan" },
     { label: "Medium", href: "https://medium.com/@asimadnan" },
   ],
 }
 
-export const discoveryHref = `mailto:${author.email}?subject=${encodeURIComponent("AI discovery session")}`
+/** Every booking button on the site uses this link. */
+export const bookingHref = "https://calendly.com/asimadnan/"
 
 // Every page describes the same person, so search engines can join them up by @id.
 export const personSchema = {

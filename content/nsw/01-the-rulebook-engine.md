@@ -6,6 +6,7 @@ published: "2026-12-18"
 updated: "2026-12-23"
 topics: ["RAG", "Document parsing", "AI agents", "Geospatial data"]
 takeaways: ["Filter policy by an as-at date before vector or keyword ranking runs, so an agent never sees a repealed clause beside the current one.", "Route tables, prose, scans and diagrams to different extractors, and keep the original page image so a person can check the source.", "Answer site-specific map questions with a deterministic GIS query. Don’t ask a vision model to read a limit off a map.", "Give downstream agents three narrow tools: a spatial lookup, a date-filtered policy search and a full-page read."]
+medium: "7520419bdcd0"
 series: "How I’d Build an AI Development Approval Agent for NSW"
 part: 1
 partTitle: "The Rulebook Engine"

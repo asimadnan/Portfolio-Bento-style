@@ -1,70 +1,78 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowRight, Check } from "lucide-react"
 import { JsonLd } from "@/components/json-ld"
+import { Cockatoo } from "@/components/site/cockatoo"
+import { Jobs } from "@/components/site/jobs"
+import { WorkTile } from "@/components/site/work-tile"
+import { Worth } from "@/components/site/worth"
 import { caseStudies } from "@/lib/case-studies"
 import { consultingSteps } from "@/lib/consulting"
-import { author, discoveryHref, personSchema, siteOrigin } from "@/lib/site"
+import { author, bookingHref, personSchema, siteOrigin } from "@/lib/site"
 
 const description =
-  "An AI team on retainer for companies of 10–50 people. Start with a discovery session to find high-value AI use cases, then take the one you choose to production."
+  "AI agents for companies of 10–50 people, built to save time or bring in money. We find the job, do the sums, then build it, aiming for 2–5 times what you put in."
 
 export const metadata: Metadata = {
-  title: `AI Team on Retainer for Small Companies | ${author.name}`,
+  title: `AI Agents for Small Companies | ${author.name}`,
   description,
   alternates: { canonical: "/services" },
   openGraph: {
-    title: "Your AI team, on retainer",
+    title: "AI that pays for itself",
     description,
     url: "/services",
   },
 }
 
 const goodFit = [
-  "You have 10–50 people and no in-house AI team.",
-  "You can see where AI might help, but not which use case to start with.",
-  "You have tried a demo or pilot that never became part of daily work.",
-  "You want someone to own the engineering through to production.",
+  "You have 10–50 people, and good ones are stuck doing repeat work.",
+  "You know AI could help, but not where it would pay off.",
+  "You tried a tool or a pilot and it never became part of the week.",
+  "You have years of data and customers you’re not making the most of.",
 ]
 
 const questions = [
   {
-    question: "What is an AI team on retainer?",
+    question: "What is an AI agent?",
     answer:
-      "It is ongoing AI engineering for your company without hiring an in-house team. I work with you to choose use cases, build them, put them into production and keep improving them.",
+      "Software that can take on a whole job, not just answer a question. It reads what it’s given, uses your tools, does the steps and checks with a person when it matters.",
   },
   {
-    question: "What happens in the discovery session?",
+    question: "What can you build?",
     answer:
-      "We look at how your team works, where time is lost and what data is available. The aim is a shortlist of high-value use cases, so you can choose what to build first.",
+      "Almost any job that runs on information: sales, marketing, customer support, finance, operations, research or creative work. It can be as dull as data entry or as unusual as an AI avatar that presents your videos.",
   },
   {
-    question: "Do we need to know our use case first?",
+    question: "Will it really pay for itself?",
     answer:
-      "No. Finding it is what the discovery session is for. If you already have one in mind, we test it against the alternatives.",
+      "That’s the target, not a guarantee. We estimate the value before building and aim for 2–5 times what you put in. Afterwards we measure what came back. If the estimate doesn’t stack up, I’ll tell you before you spend money on a build.",
   },
   {
-    question: "What kinds of systems do you build?",
+    question: "What happens on the free first call?",
     answer:
-      "AI agents, knowledge assistants, document and data pipelines, and automated reporting. The case studies on this site show examples of each.",
+      "We look at how your company runs, where time goes and where money is being missed. The aim is to find a few jobs an agent could do. It costs nothing, and you don’t have to go further.",
+  },
+  {
+    question: "Do we need to know what we want first?",
+    answer:
+      "No. Finding it is what the first call is for. If you already have an idea, we test it against the alternatives.",
+  },
+  {
+    question: "What happens after it’s live?",
+    answer:
+      "We compare the results with the estimate. You can keep me on to improve it and build the next one, or stop there.",
   },
 ]
 
-const heading = "text-3xl font-medium leading-tight md:text-4xl"
-const card =
-  "rounded-lg border border-black/12 bg-white/65 p-6 dark:border-white/12 dark:bg-white/6"
-const muted = "text-black/68 dark:text-white/66"
-
 export default function ServicesPage() {
   return (
-    <div className="mx-auto max-w-[1440px] px-6 pb-20 md:px-12 lg:px-16">
+    <>
       <JsonLd
         data={{
           "@graph": [
             {
               "@type": "Service",
               "@id": `${siteOrigin}/services#service`,
-              name: "AI team on retainer",
+              name: "AI agents for companies of 10–50 people",
               serviceType: "AI consulting and engineering",
               description,
               url: `${siteOrigin}/services`,
@@ -84,114 +92,91 @@ export default function ServicesPage() {
         }}
       />
 
-      <section className="py-12 md:py-16">
-        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#687e0d] dark:text-[#bfd852]">
-          AI consulting for companies of 10–50 people
-        </p>
-        <h1 className="mt-4 max-w-[850px] text-[clamp(2.6rem,6vw,5rem)] font-medium leading-[0.98]">
-          Your AI team, on retainer<span className="text-[#9bb627]">.</span>
+      <section className="opening">
+        <Cockatoo />
+        <h1>
+          AI that pays <span>for itself.</span>
         </h1>
-        <p className={`mt-6 max-w-[680px] text-lg leading-8 ${muted}`}>
-          Get AI use cases into production without building an in-house AI team.
-          We start with a discovery session to find the ones worth building,
-          then I build the one you choose.
-        </p>
-        <div className="mt-7 flex flex-wrap gap-4">
-          <a
-            href={discoveryHref}
-            className="inline-flex items-center gap-4 rounded bg-[#080b0c] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#9bb627] hover:text-black dark:bg-white dark:text-black"
-          >
-            Book a discovery session <ArrowRight size={16} />
-          </a>
-          <a
-            href="#how-it-works"
-            className="inline-flex items-center rounded border border-black/20 px-7 py-4 text-sm font-semibold transition hover:border-[#9bb627] dark:border-white/25"
-          >
-            How it works
-          </a>
+        <div className="opening-foot">
+          <p>
+            I build AI agents for companies of 10–⁠50 people. They save you
+            time or bring in money, and the target is 2–5 times what you put in.
+          </p>
+          <div className="actions">
+            <a href={bookingHref} className="button">
+              Book a free call
+            </a>
+            <a href="#how-it-works" className="link">
+              How it works
+            </a>
+          </div>
         </div>
       </section>
 
-      <section id="how-it-works" className="border-t border-current/15 py-12">
-        <h2 className={heading}>How it works</h2>
-        <ol className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {consultingSteps.map((step, index) => (
-            <li key={step.title} className={card}>
-              <span className="text-sm font-bold text-[#687e0d] dark:text-[#bfd852]">
-                {index + 1}
-              </span>
-              <h3 className="mt-3 text-lg font-bold leading-6">{step.title}</h3>
-              <p className={`mt-3 text-sm leading-6 ${muted}`}>{step.body}</p>
+      <section id="worth" className="sums">
+        <h2>
+          Is it <em>worth it?</em>
+        </h2>
+        <p>
+          Think of one job your team repeats every week. Put in your own
+          numbers.
+        </p>
+        <Worth />
+      </section>
+
+      <section className="board">
+        <h2>What would you hand over first?</h2>
+        <Jobs />
+      </section>
+
+      <section id="how-it-works" className="steps">
+        <h2>We do the sums before we build anything.</h2>
+        <ol>
+          {consultingSteps.map((step) => (
+            <li key={step.title} data-reveal>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
             </li>
           ))}
         </ol>
       </section>
 
-      <section className="grid gap-8 border-t border-current/15 py-12 lg:grid-cols-2">
-        <h2 className={`max-w-[440px] ${heading}`}>
-          This is a good fit if any of these sound familiar
-        </h2>
-        <ul className="grid gap-4">
+      <section className="fit">
+        <h2>Sound familiar?</h2>
+        <ul>
           {goodFit.map((item) => (
-            <li key={item} className="flex gap-4 text-base leading-7">
-              <Check size={20} className="mt-1 shrink-0 text-[#82951f]" />
+            <li key={item} data-reveal>
               {item}
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="border-t border-current/15 py-12">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className={heading}>Production systems I’ve helped build</h2>
-          <Link
-            href="/case-studies"
-            className="inline-flex items-center gap-3 text-sm font-semibold hover:text-[#82951f]"
-          >
-            View all case studies <ArrowRight size={15} />
+      <section className="work work-page">
+        <div className="work-head">
+          <h2>Systems I’ve helped build.</h2>
+          <Link href="/case-studies" className="link">
+            All case studies
           </Link>
         </div>
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
+        <div className="tiles tiles-three">
           {caseStudies.slice(0, 3).map((study) => (
-            <Link
-              key={study.slug}
-              href={`/case-studies/${study.slug}`}
-              className={`${card} transition hover:-translate-y-1 hover:shadow-xl`}
-            >
-              <h3 className="text-lg font-bold leading-6">{study.title}</h3>
-              <p className={`mt-3 text-sm leading-6 ${muted}`}>
-                {study.summary}
-              </p>
-            </Link>
+            <WorkTile key={study.slug} study={study} />
           ))}
         </div>
       </section>
 
-      <section className="grid gap-8 border-t border-current/15 py-12 lg:grid-cols-2">
-        <h2 className={heading}>Common questions</h2>
-        <div className="grid gap-7">
+      <section className="questions">
+        <h2>Fair questions.</h2>
+        <dl>
           {questions.map(({ question, answer }) => (
             <div key={question}>
-              <h3 className="text-lg font-bold leading-6">{question}</h3>
-              <p className={`mt-2 text-base leading-7 ${muted}`}>{answer}</p>
+              <dt>{question}</dt>
+              <dd>{answer}</dd>
             </div>
           ))}
-        </div>
+        </dl>
       </section>
-
-      <section className="rounded-xl border border-transparent bg-[#070b0c] p-8 dark:border-white/15 text-white md:p-10">
-        <h2 className={heading}>Start with a discovery session</h2>
-        <p className="mt-4 max-w-[620px] text-base leading-7 text-white/75">
-          Email me with what your company does, roughly how many people you have
-          and the work you would most like to speed up.
-        </p>
-        <a
-          href={discoveryHref}
-          className="mt-6 inline-flex items-center gap-4 rounded bg-white px-7 py-4 text-sm font-semibold text-black transition hover:bg-[#c7df57]"
-        >
-          Email {author.email} <ArrowRight size={16} />
-        </a>
-      </section>
-    </div>
+    </>
   )
 }

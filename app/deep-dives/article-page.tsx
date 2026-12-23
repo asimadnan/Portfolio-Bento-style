@@ -143,12 +143,12 @@ export function ArticlePage({
         >
           ← All deep dives
         </Link>
-        <p className="mt-10 text-xs font-semibold uppercase tracking-widest text-[#687e0d] dark:text-[#bfd852]">
+        <p className="reading-part">
           {series
             ? `Part ${article.part} of ${series.articles.length} · ${article.partTitle}`
             : article.topics[0]}
         </p>
-        <h1 className="my-5 text-4xl leading-[1.08] font-medium md:text-5xl">
+        <h1 className="reading-title">
           {article.title}
         </h1>
         {series && (
@@ -179,12 +179,12 @@ export function ArticlePage({
       </header>
       <section
         aria-labelledby="takeaways"
-        className="mt-9 rounded-lg border border-current/15 bg-white/65 p-6 dark:bg-white/6"
+        className="takeaways"
       >
-        <h2 id="takeaways" className="!text-xl font-medium">
+        <h2 id="takeaways">
           Key takeaways
         </h2>
-        <ul className="mt-3 text-base leading-7">
+        <ul>
           {article.takeaways.map((item) => (
             <li key={item}>{item}</li>
           ))}
