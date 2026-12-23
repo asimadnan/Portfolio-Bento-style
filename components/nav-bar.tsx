@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { Github, Linkedin, FileText, Menu } from "lucide-react"
+import { Github, Linkedin, Menu } from "lucide-react"
 import { useState } from "react"
 import { cn } from "@/lib/utils"
 
@@ -52,16 +52,6 @@ export function NavBar() {
           <Button asChild variant="ghost" size="icon" className="text-zinc-300 hover:text-white">
             <a href="https://www.linkedin.com/in/asimadnan/" target="_blank" aria-label="LinkedIn" rel="noreferrer">
               <Linkedin className="h-5 w-5" />
-            </a>
-          </Button>
-          <Button
-            asChild
-            variant="outline"
-            className="border-red-600 text-white hover:bg-red-600 hover:text-white bg-transparent"
-          >
-            <a href="/asimadnan_resume_2025_AI.pdf" target="_blank" rel="noreferrer">
-              <FileText className="mr-2 h-4 w-4" />
-              Resume
             </a>
           </Button>
         </div>
@@ -119,14 +109,6 @@ export function NavBar() {
               rel="noreferrer"
             >
               <Linkedin className="h-5 w-5" />
-            </a>
-            <a
-              href="/asimadnan_resume_2025_AI.pdf"
-              target="_blank"
-              className="rounded-md bg-red-600 px-3 py-2 text-sm font-medium"
-              rel="noreferrer"
-            >
-              Resume
             </a>
           </div>
         </div>
