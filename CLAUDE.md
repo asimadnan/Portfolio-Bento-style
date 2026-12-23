@@ -49,6 +49,7 @@ Do not change a published slug. If one must change, add a permanent redirect in 
 The idea: **I teach AI to do real work.** The site's character is a sulphur-crested cockatoo: a clever, cheeky Sydney local. It opens the homepage, its eye swallows the visitor's busywork, and it flies across the footer in dots.
 
 - **Styles:** `app/site.css` (shared and inner pages), `app/home.css` (homepage, footer, services opening), `app/cockatoo.css` (the bird). Components are in `components/site/`.
+- **Tab icon:** a simplified cockatoo head in `app/icon.svg`, `app/favicon.ico` and `app/apple-icon.png`. Update all three together.
 - **Colour:** paper, ink and cockatoo yellow lead. Sky blue, deep blue and orange support. Use flat colour, with dark text on yellow, orange and sky.
 - **Type:** wide sans (Mona Sans) for statements. Serif (Instrument Serif) for large, elegant headings and people talking; never below about 24px. Pen is for sticky notes only.
 - **Copy:** short, plain and a little cheeky. Never explain the joke.
@@ -137,7 +138,8 @@ SVGs need a numeric `width` attribute, IDs that are unique across the page (`f11
 ### Rights and privacy
 
 - Only reproduce third-party pages, images or tables when the licence permits it on a site that promotes paid services. "Non-commercial" licences may not. Otherwise link to the original and describe it.
-- Never publish confidential employer or client information. Remove personal details from real documents. The client behind the AI social media agent does not want to be featured: never mention who they are, their industry or their role.
+- Never publish confidential employer or client information. Remove personal details from real documents. Describe client work without naming the client, their industry or their role, unless Asim confirms it is fine.
+- This repository is public, including its history. Never commit secrets, drafts, private notes or personal contact details.
 - Keep notes to the author out of the Markdown. Everything in the file is public.
 
 ### Before publishing
@@ -155,4 +157,4 @@ The site always publishes first and holds the full version.
 2. **LinkedIn, days 2–7:** write a new 800–1,200 word article about one idea from the original, plus two or three posts of 200–300 words. Do not paste the full article. Each must be useful without a click, and link to the original.
 3. **Medium, days 7–14, once the original is indexed:** use **Import a story** with the site URL. Then add the `medium` post id to the frontmatter. Check that the canonical link points to the site and that figures and code survived.
 
-Save LinkedIn drafts in `drafts/linkedin/<slug>.md`. Never save them under `content/`, which is published.
+Save LinkedIn drafts in `drafts/linkedin/<slug>.md`. That folder is ignored by Git, so drafts stay private. Never save them under `content/`, which is published.
