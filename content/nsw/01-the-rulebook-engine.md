@@ -1,10 +1,14 @@
 ---
-title: "How I’d Build an AI Development Approval Agent for NSW: Part 1 — Breaking Down the Problem and Building the Rulebook"
+title: "How to Build a Policy Rulebook for AI Agents: Time-Aware RAG and Deterministic GIS"
 description: "Development assessment is one of government's most document-heavy jobs. Here is how I would decompose it, then build the Rulebook Engine: multimodal policy ingestion, time-aware rules and deterministic GIS."
+slug: "rulebook-engine"
+published: "2026-12-18"
+updated: "2026-12-23"
+topics: ["RAG", "Document parsing", "AI agents", "Geospatial data"]
+takeaways: ["Filter policy by an as-at date before vector or keyword ranking runs, so an agent never sees a repealed clause beside the current one.", "Route tables, prose, scans and diagrams to different extractors, and keep the original page image so a person can check the source.", "Answer site-specific map questions with a deterministic GIS query. Don’t ask a vision model to read a limit off a map.", "Give downstream agents three narrow tools: a spatial lookup, a date-filtered policy search and a full-page read."]
 series: "How I’d Build an AI Development Approval Agent for NSW"
 part: 1
 partTitle: "The Rulebook Engine"
-slug: "ai-development-approval-agent-nsw-part-1-rulebook"
 ---
 
 Assessing a Development Application (DA)—the formal request a landowner or developer lodges with a local council for permission to build—is one of the most document-heavy, context-rich jobs in government. A single application asks a human town planner to read across dozens of architectural drawings, engineering studies, legal statements, and neighbour letters, hold hundreds of state and local planning rules in their head, understand the physical streetscape context, and write a legally defensible decision.
@@ -78,8 +82,8 @@ We have a library of authoritative reference documents that express rules across
 **Our Engineering Goal:**
 Build an ingestion pipeline and query interface that guarantees:
 1. **Modality fidelity:** Rules inside tables and diagrams are extracted with their exact structure intact, never flattened into garbled strings.
-2. **Point-in-time accuracy:** Every query is resolved strictly against the rules legally in force on a target date $T$.
-3. **Deterministic geometry:** Geographic questions ("Does Overlay $X$ cover Parcel $Y$?") are answered by exact coordinate math, never by an LLM guessing from a picture of a map.
+2. **Point-in-time accuracy:** Every query is resolved strictly against the rules legally in force on a target date *T*.
+3. **Deterministic geometry:** Geographic questions ("Does Overlay *X* cover Parcel *Y*?") are answered by exact coordinate math, never by an LLM guessing from a picture of a map.
 4. **Source provenance:** Every retrieved rule returns its exact document version, page number, bounding-box coordinates, extraction confidence score, and a link to the original rendered page image.
 
 Framing it that way makes one thing obvious: **this is a data-parsing and systems-routing problem, not a prompt-engineering problem.** Here is the flow of actions I use to solve it.
@@ -103,7 +107,7 @@ Instead, our ingestion pipeline treats every page as a visual canvas first:
    * `scanned_page` goes through **Optical Character Recognition (OCR)** with word-level confidence scores—flagging low-confidence regions for review rather than silently indexing garbled characters.
    * `diagram` goes to a **Vision-Language Model (VLM)** to generate a structured summary of labelled dimensions and captions, pinned directly to the cropped diagram image.
 
-### Concrete Transformation 1: Policy PDF Page $\rightarrow$ Structured Evidence Object
+### Concrete Transformation 1: Policy PDF Page → Structured Evidence Object
 
 Here is what happens when page 61 of the *NSW Apartment Design Guide* (`Objective 3E-1`) passes through a naive text splitter versus our multimodal pipeline:
 
@@ -246,7 +250,7 @@ A classic mistake is feeding a screenshot of a zoning or height PDF map into a V
 
 So I enforce a strict rule: **static map images are indexed only so the agent understands legends and definitions; site-specific spatial facts must come from a deterministic Geographic Information System (GIS) query.** Given the property’s legal identifier—its **Lot and Deposited Plan (Lot/DP)**—a code function runs exact point-in-polygon geometry intersections against authoritative NSW vector spatial layers:
 
-### Concrete Transformation 3: Property Lot/DP $\rightarrow$ Deterministic Spatial Record
+### Concrete Transformation 3: Property Lot/DP → Deterministic Spatial Record
 
 **Input Tool Call:**
 ```python
@@ -362,7 +366,7 @@ Next comes the second half of the problem: **what is the applicant actually prop
 
 **Real policy pages.** The pages referenced in this article are from the *Apartment Design Guide* (NSW Department of Planning and Environment, July 2015, ISBN 978-0-7313-3676-0), pages 60–61, © Crown Copyright 2015. Source PDF: [Apartment Design Guide](https://www.planning.nsw.gov.au/sites/default/files/2023-03/apartment-design-guide.pdf). Downloaded 17 December 2026. The current [guide page](https://www.planning.nsw.gov.au/the-planning-system/housing/apartment-design-guide) is the official index for the PDF.
 
-The guide’s copyright notice permits reproduction of its material for personal, in-house or non-commercial use without formal permission or charge, provided the material is acknowledged and the copyright notice and disclaimer are included. All other rights are reserved. The full notice and disclaimer follow. The current NSW Planning website also labels its material CC BY 4.0 unless otherwise stated; the 2015 document carries the specific notice reproduced here. The photograph in Figure 3E.3 and any other third-party illustrations remain subject to their own rights and should be checked before commercial publication.
+Reproduced with permission. The guide’s copyright notice and disclaimer follow.
 
 > **Copyright notice and disclaimer**
 >

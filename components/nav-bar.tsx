@@ -50,7 +50,7 @@ export function NavBar() {
             </a>
           </Button>
           <Button asChild variant="ghost" size="icon" className="text-zinc-300 hover:text-white">
-            <a href="https://www.linkedin.com/asimadnan" target="_blank" aria-label="LinkedIn" rel="noreferrer">
+            <a href="https://www.linkedin.com/in/asimadnan/" target="_blank" aria-label="LinkedIn" rel="noreferrer">
               <Linkedin className="h-5 w-5" />
             </a>
           </Button>

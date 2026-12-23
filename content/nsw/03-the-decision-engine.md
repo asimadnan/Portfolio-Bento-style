@@ -1,10 +1,14 @@
 ---
-title: "How I’d Build an AI Development Approval Agent for NSW: Part 3 — Multi-Agent Reasoning, The Condition Gate, and Human Sign-Off"
+title: "How to Design a Multi-Agent Decision Workflow with Human Sign-Off"
 description: "Rules and evidence meet in a multi-agent Decision Room. Atomic Control Cards test one constraint at a time, a five-point Condition Gate tries to save breaches, and a human planner still signs."
+slug: "decision-engine"
+published: "2026-12-18"
+updated: "2026-12-23"
+topics: ["Multi-agent systems", "AI evaluation", "Human in the loop", "AI agents"]
+takeaways: ["Test one constraint at a time, then use a separate reviewer to find contradictions across the individual findings.", "Separate a proven breach from missing paperwork. Only some gaps should ever be able to support a refusal.", "A jump in benchmark accuracy can mean the prompt has memorised the evaluation set. Keep benchmark examples out of agent instructions.", "Start in shadow mode and score the whole reasoning chain as well as the final label. A human planner still signs the decision."]
 series: "How I’d Build an AI Development Approval Agent for NSW"
 part: 3
 partTitle: "The Decision Engine"
-slug: "ai-development-approval-agent-nsw-part-3-decision-engine"
 ---
 
 > **Series Recap:** Over this three-part series, we are designing an AI Development Application (DA) assessment assistant for New South Wales (NSW) councils, based on engineering lessons from a working prototype I built previously.
@@ -42,7 +46,7 @@ Every Control Card records its **statutory weight**, because NSW planning instru
 * **Hard Legal Gates (e.g., Land Use Permissibility & Clause 4.6 Preconditions):** In `Zone MU1 Mixed Use`, *shop top housing* is permissible with consent. However, under **Clause 4.6(4) of *Sydney LEP 2012***, if a proposal contravenes a principal development standard like **Clause 4.3 (Height of buildings)** or **Clause 4.4 (Floor space ratio)**, the consent authority *legally cannot grant consent* unless the applicant has submitted a written **Clause 4.6 variation request** demonstrating why strict compliance is unreasonable or unnecessary and establishing sufficient environmental planning grounds.
 * **Design Criteria & Merit Controls (e.g., *NSW Apartment Design Guide [ADG]* & *Sydney DCP 2012*):** Flexible performance and merit controls where alternative solutions can be weighed against policy objectives.
 
-### Concrete Transformation 1: Policy + Evidence Pack $\rightarrow$ Resolved Control Card
+### Concrete Transformation 1: Policy + Evidence Pack → Resolved Control Card
 
 Here is what happens when the engine evaluates **Control Card `C-04` (Building Height)** on our Surry Hills case `D/2026/0814`:
 
@@ -110,14 +114,14 @@ Watch how the Condition Gate cleanly separates two major conflicts in `D/2026/08
 * **3. Precise & Reasonable?** Yes—measurable `4.8 m` radius under Australian Standard *AS 4970-2009*.
 * **4. Physically Feasible?** **Yes!** Because `Basement Plan A-101 Issue C` already pulled the basement wall back to `5.1 m` and left a `1.8 m` paved side passage outside the deep soil zone, the pipe can be routed down the paved side passage to the street stormwater main.
 * **5. Leaves Scheme Substantially Unchanged?** **Yes**—building footprint, apartment layouts, and deep soil remain untouched.
-* **VERDICT: `PASS` $\rightarrow$ Converts into Draft Condition of Consent #18:**
+* **VERDICT: `PASS` → Converts into Draft Condition of Consent #18:**
   > ***(18) AMENDED STORMWATER PLANS & TREE PROTECTION (PRIOR TO CC):*** *Prior to the issue of any Construction Certificate, the Stormwater Concept Plan (`SW-01 Issue A`) must be amended to relocate all subsurface detention tanks, pits, and trenching wholly outside the 4.8 m Tree Protection Zone of Tree T1 (Lophostemon confertus) and outside the 76 m² rear deep soil zone shown on approved Basement Plan `A-101 Issue C`, certified by an AQF Level 5 Project Arborist.*
 
 #### Test B — `12.85 m` Building Height Breach (`+0.85 m` over `12.0 m` *Sydney LEP 2012* Clause 4.3 limit, no Clause 4.6 request)
 * **Legal Gate Check:** Under *Sydney LEP 2012* Clause 4.6(4), because no written Clause 4.6 request has been lodged, Council has **no legal power** to approve the building at `12.85 m`.
 * **Candidate Condition Test:** Could Council impose a condition requiring *"Overall building height including lift overrun to be reduced by 850 mm to a maximum of RL 46.00 (12.0 m) prior to Construction Certificate"*?
   * **Check #4 (Feasibility) & Check #5 (Scheme Integrity):** Look at `Section A-202 Issue C`: ground-floor café ceiling is `3.3 m` (minimum required under **ADG Objective 4C-1**), and Levels 1–3 already sit at the `2.7 m` minimum habitable room ceiling height! Dropping the roof/overrun by `850 mm` either crushes apartment ceilings to `~2.42 m` (unlawful/uninhabitable for living rooms), removes lift access to Level 3 (breaking accessibility), or deletes an entire floor of apartments!
-* **VERDICT: `FAIL` $\rightarrow$ Converts into Draft Refusal Reason (A) (or Pre-Refusal Amendment/Clause 4.6 Advisory):**
+* **VERDICT: `FAIL` → Converts into Draft Refusal Reason (A) (or Pre-Refusal Amendment/Clause 4.6 Advisory):**
   > ***(A) BREACH OF HEIGHT OF BUILDINGS DEVELOPMENT STANDARD (CLAUSE 4.3 & CLAUSE 4.6):*** *The proposed development reaches a maximum height of 12.85 m (RL 46.85 at the lift overrun on Section `A-202 Issue C`), contravening the 12.0 m Height of Buildings standard under Clause 4.3 of the Sydney Local Environmental Plan 2012. No written request under Clause 4.6 has been submitted. A condition reducing building height by 850 mm is not feasible without reducing habitable floor-to-ceiling heights below the 2.7 m minimum in Objective 4C-1 of the NSW Apartment Design Guide, removing equitable lift access to Level 3, or fundamentally redesigning the four-storey building envelope.*
 
 Look at the difference between that output and generic AI prose. Every measurement, sheet revision, statutory clause, and physical reason why a condition cannot cure the height breach is laid out transparently.
@@ -218,5 +222,5 @@ LLMs should never replace the human consent authority. Built with real engineeri
 
 The running case study `D/2026/0814` and all three diagrams in this Part are original and synthetic. The policy controls named in the diagrams are real: they come from the *Sydney Local Environmental Plan 2012* and the *NSW Apartment Design Guide*. Part 1 links to the ADG pages and Part 2 links to the City of Sydney assessment report.
 
-* **NSW Apartment Design Guide** — NSW Department of Planning and Environment, July 2015, ISBN 978-0-7313-3676-0, pages 60–61, © Crown Copyright 2015. The ADG’s reproduction terms are set out in Part 1.
+* **NSW Apartment Design Guide** — NSW Department of Planning and Environment, July 2015, ISBN 978-0-7313-3676-0, pages 60–61, © Crown Copyright 2015. The ADG’s copyright notice and disclaimer are in Part 1.
 * **City of Sydney** — *Development application D/2025/612 Assessment report*, page 2 of 16, © Council of the City of Sydney. See Part 2 for the redacted example.

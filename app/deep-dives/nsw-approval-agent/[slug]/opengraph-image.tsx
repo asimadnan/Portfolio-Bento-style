@@ -1,36 +1,22 @@
-import { ImageResponse } from "next/og"
-import { parts, title } from "../../series"
 import { notFound } from "next/navigation"
-export const size = { width: 1200, height: 630 }
+import { nswArticles } from "@/lib/articles"
+import { articleImage, ogSize } from "../../og-image"
+
+export const size = ogSize
 export const contentType = "image/png"
+
+// Prerendered, because content/ is not guaranteed to exist at runtime on Vercel.
+export function generateStaticParams() {
+  return nswArticles.map(({ slug }) => ({ slug }))
+}
+
 export default async function Image({
   params,
 }: {
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
-  const part = parts.find((p) => p.slug === slug)
-  if (!part) notFound()
-  return new ImageResponse(
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
-        background: "#080b0c",
-        color: "#f8f7f2",
-        width: "100%",
-        height: "100%",
-        padding: 80,
-      }}
-    >
-      <div style={{ fontSize: 30, letterSpacing: 4, color: "#bfd852" }}>
-        {"TECHNICAL DEEP DIVES · 0" + part.number + " / 03"}
-      </div>
-      <div style={{ fontSize: 78 }}>{part.name}</div>
-      <div style={{ fontSize: 34 }}>{title}</div>
-      <div style={{ fontSize: 26 }}>ASIM ADNAN</div>
-    </div>,
-    size,
-  )
+  const article = nswArticles.find((item) => item.slug === slug)
+  if (!article) notFound()
+  return articleImage(article)
 }

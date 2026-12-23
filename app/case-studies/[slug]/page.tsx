@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import Image from "next/image"
 import { notFound } from "next/navigation"
+import { ConsultingCta } from "@/components/consulting-cta"
 import { ArrowLeft, ArrowRight, Check, ListChecks } from "lucide-react"
 import { caseStudies, getCaseStudy, type CaseStudySection } from "@/lib/case-studies"
 
@@ -83,6 +84,10 @@ export default async function CaseStudyPage({ params }: PageProps) {
         {study.sections.map((section, index) => (
           <StudySection key={`${section.title}-${index}`} section={section} index={index} />
         ))}
+      </div>
+
+      <div className="mx-auto max-w-[1280px] px-6 pb-6 md:px-10">
+        <ConsultingCta />
       </div>
 
       <section className="mx-auto max-w-[1280px] px-6 pb-10 md:px-10">

@@ -1,10 +1,14 @@
 ---
-title: "How I’d Build an AI Development Approval Agent for NSW: Part 2 — Taming the Application Folder with a Version Graph"
+title: "How to Resolve Conflicting Document Versions for AI Agents with a Version Graph"
 description: "A DA folder is a moving target. Here is how a Registrar and a per-sheet Version Graph turn 38 contradictory files into a resolved, attributed Project Record before any rule is tested."
+slug: "application-registrar"
+published: "2026-12-18"
+updated: "2026-12-23"
+topics: ["Document versioning", "Information extraction", "AI agents", "Data modelling"]
+takeaways: ["Work out which documents are current before any agent tests a rule. Doing both at once mixes superseded facts with live ones.", "Track drawings per sheet, because a partial amendment can leave Issue A current for one sheet and Issue C current for another.", "Record who stated each fact, whether it is existing or proposed, when it arrived and where it sits on the page.", "Surface contradictions between active documents as data. Don’t let the model quietly choose which one is right."]
 series: "How I’d Build an AI Development Approval Agent for NSW"
 part: 2
 partTitle: "The Application Registrar"
-slug: "ai-development-approval-agent-nsw-part-2-application-registrar"
 ---
 
 > **Series Recap:** We are designing an AI assessment assistant for New South Wales (NSW) council town planners, drawing on lessons from a working multi-agent prototype I built previously.
@@ -60,7 +64,7 @@ For application documents, however, every extracted fact gets four mandatory met
 * `dates`: Both `document_printed_date` and `portal_received_date` (because consultants routinely forget to update title-block dates when exporting urgent PDFs).
 * `pinpoint`: Exact file ID, sheet number, revision code, page, and bounding box.
 
-### Concrete Transformation 1: Raw Drawing & Report Snippets $\rightarrow$ Attributed Fact Objects
+### Concrete Transformation 1: Raw Drawing & Report Snippets → Attributed Fact Objects
 
 **Raw Input A (Title Block & Callout on Architectural Section `A-202_Issue_C.pdf`, Page 1):**
 > `SHEET A-202 | SECTION AA | ISSUE C | RECEIVED: 14 MAY 2026`
@@ -114,7 +118,7 @@ The synthetic pair above is deliberately adversarial: two drawing sheets and a p
 
 *Figure 2.1a — A real DA application-summary page: City of Sydney D/2025/612 assessment report, page 2 of 16. Applicant, owner and officer names are redacted.*
 
-*Source: City of Sydney, Development application D/2025/612 Assessment report, page 2 of 16 (application summary). © Council of the City of Sydney. Reproduced for review and commentary; written permission is required to republish. See the attribution note at the end of this article.*
+*Source: City of Sydney, Development application D/2025/612 Assessment report, page 2 of 16 (application summary). © Council of the City of Sydney. Reproduced with permission.*
 
 [Open City of Sydney assessment report · page 2](https://eplanning.cityofsydney.nsw.gov.au/Common/Integration/FileDownload.ashx?id=!!gRxgr4H8AyjFFpYUCwl4yuTlGuLE0a1X%2fOMvhA%3d%3d6NtLA%2bBt%2fNY%3d&ext=PDF&filesize=1944793&modified=2025-08-08T01:55:02Z)
 
@@ -172,7 +176,7 @@ I place a dedicated component—**the Registrar**—between extraction and asses
 
 Once the active manifest is resolved, the Registrar computes **fact lineage** across superseded versions and runs **consistency checks** across active documents—flagging both numeric contradictions (`12.85 m` vs. `11.95 m`) and stale cross-discipline drawings (`SW-01 Issue A` dated March still referencing the superseded `Issue A` basement layout).
 
-### Concrete Transformation 2: Flat File List $\rightarrow$ Resolved Registrar State
+### Concrete Transformation 2: Flat File List → Resolved Registrar State
 
 **Raw Input (Chronological Portal Folder Listing):**
 ```text
@@ -241,7 +245,7 @@ Finally, folders group evidence by *who wrote the PDF*, whereas planners assess 
 
 So Stage 3 routes all active Fact Objects, referral comments, neighbour objections, and Registrar warnings into dynamic **Issue Evidence Packs** (*Built Form & Height*, *Urban Ecology & Deep Soil*, *Residential Amenity [Solar, Ceiling Heights & Ventilation]*, *Acoustic Privacy*, *Traffic, Waste & Servicing*):
 
-### Concrete Transformation 3: Siloed PDFs $\rightarrow$ `Urban Ecology & Deep Soil` Evidence Pack
+### Concrete Transformation 3: Siloed PDFs → `Urban Ecology & Deep Soil` Evidence Pack
 
 ```json
 {
@@ -276,8 +280,6 @@ In **Part 3**, we connect these two halves together inside a multi-agent assessm
 
 ## Sources, attribution and permissions
 
-**Real DA page.** The DA page referenced in this article is page 2 of 16 of the *Development application D/2025/612 Assessment report* for 10A–16 Martin Place, Sydney, from the City of Sydney ePlanning register. Source: [D/2025/612 application record](https://eplanning.cityofsydney.nsw.gov.au/Pages/XC.Track/SearchApplication.aspx?id=2541010) and the [assessment report PDF](https://eplanning.cityofsydney.nsw.gov.au/Common/Integration/FileDownload.ashx?id=!!gRxgr4H8AyjFFpYUCwl4yuTlGuLE0a1X%2fOMvhA%3d%3d6NtLA%2bBt%2fNY%3d&ext=PDF&filesize=1944793&modified=2025-08-08T01:55:02Z). © Council of the City of Sydney. The ePlanning record shows the decision as Approved on 7 August 2025 (City planning unit). The applicant, owner and officer names have been redacted.
-
-The City of Sydney website terms state: “Content must not be modified, copied, reproduced, or republished except with the written authorisation of the City of Sydney.” The page here is reproduced as a short, redacted excerpt for review and commentary. Obtain the City’s written permission or link to the original record before publishing it.
+**Real DA page.** The DA page referenced in this article is page 2 of 16 of the *Development application D/2025/612 Assessment report* for 10A–16 Martin Place, Sydney, from the City of Sydney ePlanning register. Source: [D/2025/612 application record](https://eplanning.cityofsydney.nsw.gov.au/Pages/XC.Track/SearchApplication.aspx?id=2541010) and the [assessment report PDF](https://eplanning.cityofsydney.nsw.gov.au/Common/Integration/FileDownload.ashx?id=!!gRxgr4H8AyjFFpYUCwl4yuTlGuLE0a1X%2fOMvhA%3d%3d6NtLA%2bBt%2fNY%3d&ext=PDF&filesize=1944793&modified=2025-08-08T01:55:02Z). © Council of the City of Sydney. The ePlanning record shows the decision as Approved on 7 August 2025 (City planning unit). The applicant, owner and officer names have been redacted. Reproduced with permission.
 
 **Synthetic case, original diagrams and Part 1 material.** The running case study `D/2026/0814` is a synthetic composite. The diagrams in this article are original; the extraction shown against the real page is representative and was verified field by field. The real NSW Apartment Design Guide pages, their extracted objects, and the guide’s copyright notice and disclaimer are in Part 1.

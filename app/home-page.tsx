@@ -8,7 +8,6 @@ import {
   Boxes,
   BriefcaseBusiness,
   ChevronRight,
-  CircleDot,
   Cuboid,
   GitBranch,
   Handshake,
@@ -19,6 +18,7 @@ import {
   Workflow,
 } from "lucide-react"
 import { caseStudies } from "@/lib/case-studies"
+import { consultingSteps } from "@/lib/consulting"
 
 type Theme = "light" | "dark"
 
@@ -91,7 +91,10 @@ const heroCallouts = [
   },
 ]
 
-export default function HomePage({ children }: { children: React.ReactNode }) {
+const normaliseTitle = (title: string) =>
+  title.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()
+
+export default function HomePage({ children, articleTitles }: { children: React.ReactNode; articleTitles: string[] }) {
   const { theme, handleThemeToggle } = usePortfolioTheme()
   const [mediumPosts, setMediumPosts] = useState<MediumPost[]>([])
   const [mediumStatus, setMediumStatus] = useState<"loading" | "ready" | "error">("loading")
@@ -105,7 +108,13 @@ export default function HomePage({ children }: { children: React.ReactNode }) {
         if (!response.ok) throw new Error("Failed to fetch Medium posts")
         const data = await response.json()
         if (active) {
-          setMediumPosts((data.posts ?? []).slice(0, 5))
+          // Articles imported to Medium already appear on this page as deep dives.
+          const own = new Set(articleTitles.map(normaliseTitle))
+          setMediumPosts(
+            ((data.posts ?? []) as MediumPost[])
+              .filter((post) => !own.has(normaliseTitle(post.title)))
+              .slice(0, 5),
+          )
           setMediumStatus("ready")
         }
       } catch {
@@ -118,7 +127,7 @@ export default function HomePage({ children }: { children: React.ReactNode }) {
     return () => {
       active = false
     }
-  }, [])
+  }, [articleTitles])
 
   return (
     <main className="min-h-screen bg-[#f8f7f2] text-[#080b0c] transition-colors duration-300 dark:bg-[#070908] dark:text-[#f7f5eb]">
@@ -138,12 +147,14 @@ export default function HomePage({ children }: { children: React.ReactNode }) {
             I&apos;m Asim Adnan Eijaz, a senior applied AI engineer in Sydney. I build systems for property and enterprise teams, from assistants that answer operational questions using authorised data to tools that bring source evidence into acquisition decisions.
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm font-medium text-black/70 dark:text-white/70">
-            <span className="inline-flex items-center gap-2"><BriefcaseBusiness size={18} /> Senior Applied AI Engineer at</span>
-            <span className="inline-flex items-center gap-2 font-bold text-black dark:text-white"><CircleDot size={22} /> Stockland</span>
+            <span className="inline-flex items-center gap-2"><BriefcaseBusiness size={18} /> Production AI for property and enterprise teams</span>
           </div>
           <div className="mt-5 flex flex-wrap gap-4">
             <a href="#work" className="inline-flex items-center gap-4 rounded bg-[#080b0c] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#9bb627] hover:text-black dark:bg-white dark:text-black">
               Explore Work <ArrowRight size={16} />
+            </a>
+            <a href="/services" className="inline-flex items-center gap-4 rounded border border-black/20 px-7 py-4 text-sm font-semibold transition hover:border-[#9bb627] hover:text-[#82951f] dark:border-white/25">
+              Your AI team on retainer <ArrowRight size={16} />
             </a>
           </div>
         </div>
@@ -199,6 +210,32 @@ export default function HomePage({ children }: { children: React.ReactNode }) {
               <p className="mt-3 max-w-[300px] text-[13px] leading-[1.75] text-black/62 dark:text-white/60">{item.body}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section id="services" className="mx-auto max-w-[1440px] px-6 py-10 md:px-12 lg:px-16">
+        <div className="grid gap-8 rounded-xl border border-[#9bb627]/40 bg-[#eef4cf]/60 p-7 dark:bg-[#1a2010] md:p-10 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#687e0d] dark:text-[#bfd852]">For companies of 10–50 people</p>
+            <h2 className="mt-3 text-3xl font-medium leading-tight md:text-4xl">Your AI team, on retainer.</h2>
+            <p className="mt-4 max-w-[560px] text-base leading-7 text-black/70 dark:text-white/68">
+              Get AI use cases into production without building an in-house AI team. I find the ones worth building with you, then build the one you choose.
+            </p>
+            <a href="/services" className="mt-6 inline-flex items-center gap-4 rounded bg-[#080b0c] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#9bb627] hover:text-black dark:bg-white dark:text-black">
+              See how it works <ArrowRight size={16} />
+            </a>
+          </div>
+          <ol className="grid gap-5">
+            {consultingSteps.map((step, index) => (
+              <li key={step.title} className="flex gap-4">
+                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#080b0c] text-xs font-bold text-white dark:bg-[#c7df57] dark:text-black">{index + 1}</span>
+                <div>
+                  <h3 className="text-base font-bold leading-8">{step.title}</h3>
+                  <p className="text-sm leading-6 text-black/66 dark:text-white/63">{step.summary}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -274,6 +311,9 @@ export default function HomePage({ children }: { children: React.ReactNode }) {
               <h2 className="relative mt-3 max-w-[560px] text-3xl font-medium leading-tight md:text-4xl">Software engineer. Data scientist. AI systems builder.</h2>
               <p className="relative mt-5 max-w-[560px] text-sm leading-6 text-white/72">
                 I work across discovery, design and delivery. My background spans software engineering, data science and applied AI research. I&apos;m based in Sydney, Australia.
+              </p>
+              <p className="relative mt-3 max-w-[560px] text-sm leading-6 text-white/72">
+                I currently work as a Senior Applied AI Engineer at Stockland. My consulting is independent.
               </p>
               <div className="relative mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-[#bdd64d]">
                 <a className="underline underline-offset-4" href="https://digitalhealthcrc.com/talent-hub/asim-adnan-eijaz/">Digital Health CRC profile</a>

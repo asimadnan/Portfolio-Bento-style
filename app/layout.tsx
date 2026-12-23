@@ -3,13 +3,14 @@ import { GoogleAnalytics } from '@next/third-parties/google'
 import type { Metadata } from 'next'
 import { GeistSans } from 'geist/font/sans'
 import { GeistMono } from 'geist/font/mono'
-import { siteOrigin } from '@/lib/site'
+import { author, siteOrigin } from '@/lib/site'
 import './globals.css'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
   title: 'Asim Adnan Eijaz',
   description: 'Asim Adnan Eijaz\'s Portfolio',
+  authors: [{ name: author.name, url: siteOrigin }],
   generator: 'Asim',
 }
 

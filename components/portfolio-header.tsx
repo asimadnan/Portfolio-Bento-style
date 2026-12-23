@@ -63,11 +63,14 @@ export function PortfolioHeader({
         </div>
       </Link>
 
-      <nav className="hidden items-center gap-14 text-sm font-semibold md:flex">
+      <nav className="hidden items-center gap-6 text-sm font-semibold md:flex lg:gap-11">
+        <Link href="/services" className="hover:text-[#80951e]">
+          Services
+        </Link>
         <Link href="/#work" className="hover:text-[#80951e]">
           Work
         </Link>
-        <Link href="/#readiness" className="hover:text-[#80951e]">
+        <Link href="/#readiness" className="hidden hover:text-[#80951e] lg:block">
           AI Readiness
         </Link>
         <Link href="/#writing" className="hover:text-[#80951e]">
@@ -79,6 +82,12 @@ export function PortfolioHeader({
       </nav>
 
       <div className="flex items-center gap-3">
+        <Link
+          href="/services"
+          className="text-sm font-semibold hover:text-[#80951e] md:hidden"
+        >
+          Services
+        </Link>
         <button
           type="button"
           aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
@@ -89,7 +98,7 @@ export function PortfolioHeader({
         </button>
         <a
           href="mailto:hello@asimadnan.com"
-          className="hidden items-center gap-3 rounded bg-[#080b0c] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#9bb627] hover:text-black dark:bg-white dark:text-black dark:hover:bg-[#c7df57] sm:flex"
+          className="hidden items-center gap-3 whitespace-nowrap rounded bg-[#080b0c] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#9bb627] hover:text-black dark:bg-white dark:text-black dark:hover:bg-[#c7df57] sm:flex"
         >
           Let&apos;s Talk <ArrowRight size={15} />
         </a>
