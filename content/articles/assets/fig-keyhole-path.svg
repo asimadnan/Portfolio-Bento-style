@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="510" viewBox="0 0 1000 510" role="img" aria-labelledby="k1-title k1-desc">
+<title id="k1-title">How one message travels between two agents</title>
+<desc id="k1-desc">Ana’s agent picks a message. Ana’s gateway checks it against the contract and budget, signs it and seals it. The relay carries sealed blocks it cannot read. Ben’s gateway unseals it and checks the signature, contract and budget again before Ben’s agent receives it. One contract signed by both people governs both gateways.</desc>
+<defs><marker id="k1-arw" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#647483" class="dg-arrow-edge"/></marker></defs>
+<rect width="1000" height="510" fill="#ffffff" class="dg-bg"/>
+<g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect x="40" y="30" width="920" height="74" rx="14" fill="#e9f3ee" stroke="#2b6e50" stroke-width="1.6" class="dg-green-tint dg-green-border"/>
+<text x="500" y="62" font-size="21" font-weight="700" fill="#17232c" text-anchor="middle" class="dg-ink">One contract, signed by Ana and Ben</text>
+<text x="500" y="88" font-size="17" font-weight="400" fill="#56656e" text-anchor="middle" class="dg-muted">The only messages allowed, and 256 bits each way</text>
+<rect x="40" y="150" width="280" height="96" rx="14" fill="#f7f9fa" stroke="#c7d1d7" stroke-width="1.6" class="dg-soft dg-border2"/>
+<text x="180" y="190" font-size="21" font-weight="700" fill="#17232c" text-anchor="middle" class="dg-ink">Ana’s agent</text>
+<text x="180" y="218" font-size="17" font-weight="400" fill="#56656e" text-anchor="middle" class="dg-muted">Any AI model, not trusted</text>
+<rect x="40" y="322" width="280" height="158" rx="14" fill="#e8f0f8" stroke="#3b6ea5" stroke-width="1.6" class="dg-blue-tint dg-blue-border"/>
+<text x="180" y="358" font-size="21" font-weight="700" fill="#17232c" text-anchor="middle" class="dg-ink">Ana’s gateway</text>
+<rect x="680" y="150" width="280" height="96" rx="14" fill="#f7f9fa" stroke="#c7d1d7" stroke-width="1.6" class="dg-soft dg-border2"/>
+<text x="820" y="190" font-size="21" font-weight="700" fill="#17232c" text-anchor="middle" class="dg-ink">Ben’s agent</text>
+<text x="820" y="218" font-size="17" font-weight="400" fill="#56656e" text-anchor="middle" class="dg-muted">Any AI model, not trusted</text>
+<rect x="680" y="322" width="280" height="158" rx="14" fill="#e8f0f8" stroke="#3b6ea5" stroke-width="1.6" class="dg-blue-tint dg-blue-border"/>
+<text x="820" y="358" font-size="21" font-weight="700" fill="#17232c" text-anchor="middle" class="dg-ink">Ben’s gateway</text>
+<text x="180" y="390" font-size="17" font-weight="400" fill="#56656e" text-anchor="middle" class="dg-muted">Is it in the contract?</text>
+<text x="180" y="418" font-size="17" font-weight="400" fill="#56656e" text-anchor="middle" class="dg-muted">Does it fit the budget?</text>
+<text x="180" y="446" font-size="17" font-weight="400" fill="#56656e" text-anchor="middle" class="dg-muted">Sign it, then seal it</text>
+<text x="820" y="390" font-size="17" font-weight="400" fill="#56656e" text-anchor="middle" class="dg-muted">Unseal, check signature</text>
+<text x="820" y="418" font-size="17" font-weight="400" fill="#56656e" text-anchor="middle" class="dg-muted">Is it in the contract?</text>
+<text x="820" y="446" font-size="17" font-weight="400" fill="#56656e" text-anchor="middle" class="dg-muted">Does it fit the budget?</text>
+<rect x="400" y="346" width="200" height="110" rx="14" fill="#ffffff" stroke="#647483" stroke-width="1.6" class="dg-card dg-edge"/>
+<text x="500" y="392" font-size="21" font-weight="700" fill="#17232c" text-anchor="middle" class="dg-ink">Relay</text>
+<text x="500" y="420" font-size="17" font-weight="400" fill="#56656e" text-anchor="middle" class="dg-muted">Sees sealed blocks,</text>
+<text x="500" y="442" font-size="17" font-weight="400" fill="#56656e" text-anchor="middle" class="dg-muted">all the same size</text>
+<path d="M180 248 L180 314" fill="none" stroke="#647483" stroke-width="2.2" stroke-linecap="round" marker-end="url(#k1-arw)" class="dg-edge"/>
+<path d="M322 401 L392 401" fill="none" stroke="#647483" stroke-width="2.2" stroke-linecap="round" marker-end="url(#k1-arw)" class="dg-edge"/>
+<path d="M602 401 L672 401" fill="none" stroke="#647483" stroke-width="2.2" stroke-linecap="round" marker-end="url(#k1-arw)" class="dg-edge"/>
+<path d="M820 320 L820 254" fill="none" stroke="#647483" stroke-width="2.2" stroke-linecap="round" marker-end="url(#k1-arw)" class="dg-edge"/>
+<text x="196" y="290" font-size="16" font-weight="400" fill="#56656e" text-anchor="start" class="dg-muted">picks a message</text>
+<text x="804" y="290" font-size="16" font-weight="400" fill="#56656e" text-anchor="end" class="dg-muted">gets checked data</text>
+</g></svg>
