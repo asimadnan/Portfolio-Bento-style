@@ -6,6 +6,7 @@ published: "2026-12-28"
 updated: "2026-12-28"
 topics: ["AI agents", "Multi-agent systems", "AI security"]
 takeaways: ["Encrypting messages between two AI agents protects them from the relay in the middle. It does nothing about a hostile or hijacked agent at either end.", "Give every allowed message a price in bits and set a budget for each direction. Both ends can then enforce the limit, even though nobody in the middle can read the conversation.", "In a worst-case test with a 256-bit budget, a fully hijacked agent got 126 bits of a 262,144-bit secret out before it was cut off.", "A budget stops bulk leaks, not small ones. A PIN is only about 14 bits, so small secrets still have to be kept away from the agent."]
+medium: "2e32b6f28b3d"
 ---
 
 To let your AI agent talk safely to someone else's, don't rely on either agent behaving well. Agree on the exact messages they may exchange, put a price on each one, and have software outside the model refuse anything over the limit.
