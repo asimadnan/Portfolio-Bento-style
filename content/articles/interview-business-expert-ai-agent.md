@@ -5,6 +5,7 @@ slug: "interview-business-expert-ai-agent"
 published: "2026-12-31"
 updated: "2026-12-31"
 topics: ["AI agents", "Requirements discovery", "Human in the loop"]
+medium: "065cd4c78162"
 takeaways: ["Before the meeting, write down how you think the expert's work goes and ask them to correct it. A wrong draft is easier to fix than a blank page.", "Watch the work as well as asking about it. People leave out the steps they no longer notice, and those can be the most valuable to fix.", "The request that sets up the meeting usually names a solution. Use the meeting and the visit to find the problem.", "List every problem you find, then check how big each one is, whether it needs AI and whether you can buy the answer.", "Agree what good enough means before you build, with a separate number for each kind of mistake."]
 ---
 
