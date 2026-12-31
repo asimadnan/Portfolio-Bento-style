@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500" role="img" aria-labelledby="f51-title f51-desc">
+<title id="f51-title">Why a junction needs four corners</title>
+<desc id="f51-desc">On the left, a junction is stored as one point, so turning a corner and crossing the road look the same. On the right, the junction has four corners. Staying on the same corner is free, and moving to another corner is a crossing with a cost.</desc>
+<rect width="1000" height="500" fill="#ffffff" class="dg-bg"/>
+<g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<text x="240" y="48" font-size="24" font-weight="700" fill="#17232c" text-anchor="middle" class="dg-ink">One point per junction</text>
+<text x="760" y="48" font-size="24" font-weight="700" fill="#17232c" text-anchor="middle" class="dg-ink">Four corners per junction</text>
+<g stroke="#647483" stroke-width="5" stroke-linecap="round" class="dg-edge"><path d="M240 90V390M90 240H390"/></g>
+<circle cx="240" cy="240" r="15" fill="#3b6ea5"/>
+<text x="240" y="432" font-size="19" fill="#17232c" text-anchor="middle" class="dg-ink">Turning a corner and crossing</text>
+<text x="240" y="458" font-size="19" fill="#17232c" text-anchor="middle" class="dg-ink">the road look the same</text>
+<g fill="#fdf3dc" stroke="#b7791f" stroke-width="1.6" class="dg-amber-tint dg-amber-border"><rect x="610" y="90" width="100" height="100" rx="8"/><rect x="810" y="90" width="100" height="100" rx="8"/><rect x="610" y="290" width="100" height="100" rx="8"/><rect x="810" y="290" width="100" height="100" rx="8"/></g>
+<g stroke="#c2410c" stroke-width="4" stroke-dasharray="3 10" stroke-linecap="round"><path d="M718 172H802M718 308H802M692 198V282M828 198V282"/></g>
+<g fill="#3b6ea5"><circle cx="692" cy="172" r="12"/><circle cx="828" cy="172" r="12"/><circle cx="692" cy="308" r="12"/><circle cx="828" cy="308" r="12"/></g>
+<path d="M618 308H692V382" fill="none" stroke="#3b6ea5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<g stroke-width="5" stroke-linecap="round"><path d="M548 432H586" stroke="#3b6ea5"/><path d="M548 462H586" stroke="#c2410c" stroke-width="4" stroke-dasharray="3 10"/></g>
+<text x="602" y="438" font-size="19" fill="#17232c" class="dg-ink">Turn the corner: no crossing</text>
+<text x="602" y="468" font-size="19" fill="#17232c" class="dg-ink">Change corners: one crossing, with a cost</text>
+</g></svg>
