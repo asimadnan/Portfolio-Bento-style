@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="470" viewBox="0 0 1000 470" role="img" aria-labelledby="f41-title f41-desc">
+<title id="f41-title">What the model decides and what code does</title>
+<desc id="f41-desc">The language model picks the next job, chooses which item goes in which slot, talks to people and recovers from failures. It sends a function call to the code. The code plans the route, moves the tracks and arms, and checks for collisions. It sends back a written result, or a refusal with the reason.</desc>
+<defs><marker id="f41-arw" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#647483" class="dg-arrow-edge"/></marker></defs>
+<rect width="1000" height="470" fill="#ffffff" class="dg-bg"/>
+<g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect x="40" y="40" width="310" height="390" rx="14" fill="#fdf3dc" stroke="#b7791f" stroke-width="1.6" class="dg-amber-tint dg-amber-border"/>
+<text x="195" y="88" font-size="24" font-weight="700" fill="#17232c" text-anchor="middle" class="dg-ink">The model decides</text>
+<g font-size="19" fill="#17232c" text-anchor="middle"><text x="195" y="150" class="dg-ink">What to do next</text><text x="195" y="208" class="dg-ink">Which item goes in which slot</text><text x="195" y="266" class="dg-ink">What to say, and to whom</text><text x="195" y="324" class="dg-ink">What to try after a refusal</text></g>
+<text x="195" y="396" font-size="17" fill="#56656e" text-anchor="middle" class="dg-muted">Any model that can call tools</text>
+<rect x="650" y="40" width="310" height="390" rx="14" fill="#e8f0f8" stroke="#3b6ea5" stroke-width="1.6" class="dg-blue-tint dg-blue-border"/>
+<text x="805" y="88" font-size="24" font-weight="700" fill="#17232c" text-anchor="middle" class="dg-ink">Code does</text>
+<g font-size="19" fill="#17232c" text-anchor="middle"><text x="805" y="150" class="dg-ink">Route and steering</text><text x="805" y="208" class="dg-ink">Arm movement and grip</text><text x="805" y="266" class="dg-ink">Collision checks</text><text x="805" y="324" class="dg-ink">What the sensors report</text></g>
+<text x="805" y="396" font-size="17" fill="#56656e" text-anchor="middle" class="dg-muted">The same for every model</text>
+<path d="M362 170 L636 170" fill="none" stroke="#647483" stroke-width="2.4" stroke-linecap="round" marker-end="url(#f41-arw)" class="dg-edge"/>
+<text x="500" y="126" font-size="19" font-weight="700" fill="#17232c" text-anchor="middle" class="dg-ink">A function call</text>
+<text x="500" y="152" font-size="17" fill="#56656e" text-anchor="middle" class="dg-muted">place(left: B1-03)</text>
+<path d="M638 300 L364 300" fill="none" stroke="#647483" stroke-width="2.4" stroke-linecap="round" marker-end="url(#f41-arw)" class="dg-edge"/>
+<text x="500" y="282" font-size="19" font-weight="700" fill="#17232c" text-anchor="middle" class="dg-ink">A written result</text>
+<text x="500" y="330" font-size="17" fill="#56656e" text-anchor="middle" class="dg-muted">or a refusal, with</text>
+<text x="500" y="353" font-size="17" fill="#56656e" text-anchor="middle" class="dg-muted">the reason</text>
+</g></svg>
